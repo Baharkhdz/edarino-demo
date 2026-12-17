@@ -344,6 +344,19 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .pixel-touch {
+    position: fixed;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--ui-color-brand);
+    animation: pixel-release 1s ease-out forwards;
+  }
+
+  .pixel-touch.is-pressed {
+    opacity: 0.8;
+    animation: pixel-press 90ms ease-out;
+  }
+
   .pixels i::after {
     transition: opacity 1s;
   }
@@ -384,6 +397,23 @@
   }
 }
 
+@keyframes pixel-press {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes pixel-release {
+  0%,
+  20% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
 @keyframes pixel-breathe {
   0%,
   85%,
@@ -397,7 +427,8 @@
 }
 
 @media (forced-colors: active) {
-  .pixels i {
+  .pixels i,
+  .pixel-touch {
     visibility: hidden;
   }
 }
@@ -938,8 +969,9 @@ footer img {
   overflow: clip;
 }
 .pixels {
+  --columns: 7;
   --pixel-fill: color-mix(in srgb, var(--bright) 32%, transparent);
-  grid-template-columns: repeat(7, 15vw);
+  grid-template-columns: repeat(var(--columns), 15vw);
   position: sticky;
   top: 0;
   height: 100svh;
@@ -1942,7 +1974,7 @@ article h3 {
     line-height: 1.95;
   }
   .pixels {
-    grid-template-columns: repeat(7, 25vw);
+    grid-template-columns: repeat(var(--columns), 25vw);
     height: 100svh;
   }
   .pixels i {
@@ -5275,10 +5307,15 @@ header:has(.open #browse[data-placement='top']) {
 }
 @media (max-height: 40rem) {
   .intro {
-    background: linear-gradient(var(--bg) calc(100% - 5rem), transparent);
+    background: linear-gradient(var(--intro-cover, var(--bg)) calc(100% - 5rem), transparent);
   }
   .track .device {
     top: 20svh;
+  }
+}
+@media (max-height: 40rem) and (pointer: coarse) {
+  .intro {
+    --intro-cover: color-mix(in srgb, var(--bg) 80%, transparent);
   }
 }
 @media (prefers-reduced-motion: reduce) {
