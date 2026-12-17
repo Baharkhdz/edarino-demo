@@ -18,7 +18,29 @@
 <meta name="twitter:image" content="https://baharkhdz.github.io/edarino-demo/social/services--business--business-dissolution.jpg">
 <meta name="twitter:image:alt" content="انحلال و تصفیه شرکت، امور شرکتی، ادارینو">
 <script>
-try{document.documentElement.dataset.theme=localStorage.getItem('site-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light')}catch{}</script>
+// Run before styles in the public site, dashboard and offline preview.
+(() => {
+  let preference;
+  try {
+    preference = localStorage.getItem('site-theme');
+    if (preference === null) {
+      const legacy = JSON.parse(localStorage.getItem('edarino.ui.v1') || 'null');
+      if (legacy?.theme === 'light' || legacy?.theme === 'dark') {
+        preference = legacy.theme;
+        localStorage.setItem('site-theme', preference);
+      }
+    }
+  } catch {
+    // Browsers can deny storage in private or file previews.
+  }
+  document.documentElement.dataset.theme =
+    preference === 'light' || preference === 'dark'
+      ? preference
+      : matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+})();
+</script>
 <link rel="icon" href="../../../edarino-symbol-primary.svg" type="image/svg+xml" sizes="any"><link rel="preload" href="../../../Vazirmatn.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../../../site.css"><script defer src="../../../site.js"></script></head>
 <body id="top"><div class="loader" aria-hidden="true"><img alt="" src="../../../edarino-symbol-primary.svg"></div>
 <header>
