@@ -308,9 +308,44 @@
 }
 
 .pixels {
+  --mask-faint: color-mix(in srgb, var(--ui-color-art-green) 6.667%, transparent);
+  --mask-soft: color-mix(in srgb, var(--ui-color-art-green) 13.333%, transparent);
+
   display: grid;
   direction: ltr;
   overflow: clip;
+  mask-image: linear-gradient(
+    transparent 10%,
+    var(--mask-faint) 36%,
+    var(--mask-soft) 59%,
+    var(--ui-color-art-green) 73%
+  );
+}
+
+@media (width <= 42rem) {
+  .pixels {
+    mask-image: linear-gradient(
+      transparent 26%,
+      var(--mask-soft) 47%,
+      var(--ui-color-art-green) 66%
+    );
+  }
+}
+
+@media (height <= 47rem) and (width > 42rem) {
+  .pixels {
+    mask-image: linear-gradient(
+      transparent 40%,
+      var(--mask-faint) 64%,
+      var(--ui-color-art-green) 79%
+    );
+  }
+}
+
+@media (height <= 40rem) {
+  .pixels {
+    mask-image: linear-gradient(transparent 60%, var(--ui-color-art-green) 100%);
+  }
 }
 
 .pixels i {
@@ -938,7 +973,6 @@ footer img {
   height: 100svh;
   margin-bottom: -100svh;
   z-index: -1;
-  mask-image: linear-gradient(transparent 12%, #0001 42%, #0003 60%, black 78%);
   overflow: hidden;
 }
 .pixels i {
@@ -1938,7 +1972,6 @@ article h3 {
   .pixels {
     grid-template-columns: repeat(7, 25vw);
     height: 100svh;
-    mask-image: linear-gradient(transparent 33%, #0001 49%, black 64%);
   }
   .pixels i {
     height: max(25vw, calc(100svh / 11));
@@ -2164,9 +2197,6 @@ header .brand .symbol {
 .scrolled header .brand .symbol {
   transform: none;
 }
-.pixels {
-  mask-image: linear-gradient(transparent 10%, #0001 36%, #0002 59%, black 73%);
-}
 .track {
   height: max(200svh, calc(100svh + var(--phone) * 1.25));
 }
@@ -2310,9 +2340,6 @@ header .brand .symbol {
   }
   .track .device {
     top: min(16svh, 9rem);
-  }
-  .pixels {
-    mask-image: linear-gradient(transparent 26%, #0002 47%, black 66%);
   }
   .fan {
     gap: 4%;
@@ -5269,14 +5296,8 @@ header:has(.open #browse[data-placement='top']) {
     font-size: 1rem;
     margin-bottom: 1.1rem;
   }
-  .pixels {
-    mask-image: linear-gradient(transparent 40%, #0001 64%, black 79%);
-  }
 }
 @media (max-height: 40rem) {
-  .pixels {
-    mask-image: linear-gradient(transparent 60%, black 100%);
-  }
   .intro {
     background: linear-gradient(var(--bg) calc(100% - 5rem), transparent);
   }
