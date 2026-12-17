@@ -412,6 +412,8 @@
   font-display: swap;
 }
 :root {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
   --bg: color-mix(in srgb, var(--ui-color-canvas) 42%, #f6f5fb);
   --card: var(--ui-color-surface);
   --text: var(--ui-color-text);
@@ -3786,38 +3788,40 @@ header:has(.open #browse[data-placement='top']) {
     scrollbar-color: var(--ui-color-scroll-thumb) var(--bg);
   }
 }
-@supports selector(::-webkit-scrollbar) {
-  *,
-  .ui-choice-panel {
-    scrollbar-width: auto;
-    scrollbar-color: auto;
-  }
-  ::-webkit-scrollbar {
-    width: var(--ui-size-scrollbar);
-    height: var(--ui-size-scrollbar);
-  }
-  ::-webkit-scrollbar-button {
-    display: none;
-  }
-  ::-webkit-scrollbar-track,
-  ::-webkit-scrollbar-corner {
-    background: transparent;
-  }
-  :root::-webkit-scrollbar-track {
-    background: var(--bg);
-  }
-  ::-webkit-scrollbar-thumb {
-    background: var(--ui-color-scroll-thumb);
-    border-radius: var(--ui-radius-pill);
-  }
-  ::-webkit-scrollbar-thumb:hover {
-    background: var(--ui-color-action);
-  }
-  :is(.dropdown, .ui-choice-panel, textarea)::-webkit-scrollbar-track {
-    margin-block: var(--ui-space-4);
-  }
-  .ui-choice-panel::-webkit-scrollbar-button {
-    display: none;
+@media (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    *,
+    .ui-choice-panel {
+      scrollbar-width: auto;
+      scrollbar-color: auto;
+    }
+    ::-webkit-scrollbar {
+      width: var(--ui-size-scrollbar);
+      height: var(--ui-size-scrollbar);
+    }
+    ::-webkit-scrollbar-button {
+      display: none;
+    }
+    ::-webkit-scrollbar-track,
+    ::-webkit-scrollbar-corner {
+      background: transparent;
+    }
+    :root::-webkit-scrollbar-track {
+      background: var(--bg);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--ui-color-scroll-thumb);
+      border-radius: var(--ui-radius-pill);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--ui-color-action);
+    }
+    :is(.dropdown, .ui-choice-panel, textarea)::-webkit-scrollbar-track {
+      margin-block: var(--ui-space-4);
+    }
+    .ui-choice-panel::-webkit-scrollbar-button {
+      display: none;
+    }
   }
 }
 @media (forced-colors: active) {
@@ -3825,8 +3829,10 @@ header:has(.open #browse[data-placement='top']) {
   .ui-choice-panel {
     scrollbar-color: auto;
   }
-  ::-webkit-scrollbar-thumb {
-    background: ButtonText;
+  @media (pointer: fine) {
+    ::-webkit-scrollbar-thumb {
+      background: ButtonText;
+    }
   }
 }
 
